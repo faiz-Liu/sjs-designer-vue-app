@@ -1,0 +1,52 @@
+{
+  "name": "sjs-designer-vue-app",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "run-p type-check \"build-only {@}\" --",
+    "preview": "vite preview",
+    "build-only": "vite build",
+    "type-check": "vue-tsc --build"
+  },
+  "dependencies": {
+    "@grapecity-software/js-collaboration-client": "^19.1.4",
+    "@grapecity-software/js-collaboration-ot-client": "^19.1.4",
+    "@grapecity-software/spread-excelio": "^19.1.4",
+    "@grapecity-software/spread-sheets": "^19.1.4",
+    "@grapecity-software/spread-sheets-barcode": "^19.1.4",
+    "@grapecity-software/spread-sheets-charts": "^19.1.4",
+    "@grapecity-software/spread-sheets-collaboration-addon": "^19.1.4",
+    "@grapecity-software/spread-sheets-collaboration-client": "^19.1.4",
+    "@grapecity-software/spread-sheets-designer": "^19.1.4",
+    "@grapecity-software/spread-sheets-designer-resources-cn": "^19.1.4",
+    "@grapecity-software/spread-sheets-designer-vue": "^19.1.4",
+    "@grapecity-software/spread-sheets-formula-panel": "^19.1.4",
+    "@grapecity-software/spread-sheets-ganttsheet": "^19.1.4",
+    "@grapecity-software/spread-sheets-io": "^19.1.4",
+    "@grapecity-software/spread-sheets-languagepackages": "^19.1.4",
+    "@grapecity-software/spread-sheets-pdf": "^19.1.4",
+    "@grapecity-software/spread-sheets-pivot-addon": "^19.1.4",
+    "@grapecity-software/spread-sheets-print": "^19.1.4",
+    "@grapecity-software/spread-sheets-reportsheet-addon": "^19.1.4",
+    "@grapecity-software/spread-sheets-shapes": "^19.1.4",
+    "@grapecity-software/spread-sheets-slicers": "^19.1.4",
+    "@grapecity-software/spread-sheets-tablesheet": "^19.1.4",
+    "vue": "^3.5.40"
+  },
+  "devDependencies": {
+    "@tsconfig/node24": "^24.0.4",
+    "@types/node": "^24.13.3",
+    "@vitejs/plugin-vue": "^6.0.8",
+    "@vue/tsconfig": "^0.9.1",
+    "npm-run-all2": "^9.0.2",
+    "typescript": "~6.0.0",
+    "vite": "^8.1.5",
+    "vite-plugin-vue-devtools": "^8.1.5",
+    "vue-tsc": "^3.3.7"
+  },
+  "engines": {
+    "node": "^22.18.0 || >=24.12.0"
+  }
+}
