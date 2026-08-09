@@ -4,6 +4,7 @@ import {
   findAnchorRow,
   findColumns,
   copyRowStyle,
+  copyRowSpans,
 } from "./index";
 
 /** 从"原始数据"Sheet 读取 QKB 样的样品结果 */
@@ -85,6 +86,8 @@ function writeBlankSampleData(
 
     // 逐列复制样式（边框等）
     copyRowStyle(sheet, templateRow, destRow, colCount);
+    // 复制合并单元格
+    copyRowSpans(sheet, templateRow, destRow);
 
     // API: setValue 写入样品编号
     sheet.setValue(destRow, colSampleId, data.sampleId);

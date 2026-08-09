@@ -37,7 +37,7 @@ export function findColumns(
   // 初始化所有关键词为 -1
   for (const kw of keywords) result[kw] = -1;
   for (let c = 0; c < colCount; c++) {
-    // 读取表头行每个单元格文本
+    // 读取表头行每个单元格文本c
     const v = getCellText(sheet, headerRow, c);
     for (const kw of keywords) {
       // 只记录第一次匹配，避免后面的列覆盖

@@ -4,6 +4,7 @@ import {
   findAnchorRow,
   findColumns,
   copyRowStyle,
+  copyRowSpans,
 } from "./index";
 
 interface ParallelSampleData {
@@ -18,7 +19,9 @@ interface ParallelSampleData {
 }
 
 /** 从"原始数据"Sheet 读取平行样（含 P1）和原样的样品结果及平均结果 */
-function readParallelSampleData(spread: GC.Spread.Sheets.Workbook): ParallelSampleData {
+function readParallelSampleData(
+  spread: GC.Spread.Sheets.Workbook,
+): ParallelSampleData {
   // API: getSheetFromName 获取 Sheet
   const sheet = spread.getSheetFromName("原始数据")!;
   // API: getRowCount 获取总行数
@@ -50,7 +53,8 @@ function readParallelSampleData(spread: GC.Spread.Sheets.Workbook): ParallelSamp
   if (colAvg === -1) throw new Error("原始数据中未找到平均结果列");
 
   // P1 样行号、原样行号
-  let rowP1 = -1, rowOriginal = -1;
+  let rowP1 = -1,
+    rowOriginal = -1;
   // P1 样样品编号
   let p1Id = "";
 
@@ -104,19 +108,27 @@ function writeParallelSampleData(
 
   // 锚点行下一行是表头行
   const headerRow = anchorRow + 1;
-  // 扫描表头行匹配各列
-  const cols = findColumns(sheet, headerRow, [
-    "样品编号", "第一个样品浓度", "第二个样品浓度", "平均结果",
-  ]);
 
-  const colSampleId = cols["样品编号"]!;
-  const colC1 = cols["第一个样品浓度"]!;
-  const colC2 = cols["第二个样品浓度"]!;
-  const colAvg = cols["平均结果"]!;
+  // 手动扫描表头行，找"样品编号"、两个"样品浓度"列和"平均结果"
+  let colSampleId = -1;
+  let colConc1 = -1,
+    colConc2 = -1;
+  let colAvg = -1;
+
+  for (let c = 0; c < colCount; c++) {
+    const v = getCellText(sheet, headerRow, c);
+    if (v.includes("样品编号")) colSampleId = c;
+    // 找到两个"样品浓度"列，分别记录
+    if (v.includes("样品浓度")) {
+      if (colConc1 === -1) colConc1 = c;
+      else if (colConc2 === -1) colConc2 = c;
+    }
+    if (v.includes("平均")) colAvg = c;
+  }
 
   if (colSampleId === -1) throw new Error("质控结果中未找到样品编号列");
-  if (colC1 === -1) throw new Error("质控结果中未找到第一个样品浓度列");
-  if (colC2 === -1) throw new Error("质控结果中未找到第二个样品浓度列");
+  if (colConc1 === -1) throw new Error("质控结果中未找到第一个样品浓度列");
+  if (colConc2 === -1) throw new Error("质控结果中未找到第二个样品浓度列");
   if (colAvg === -1) throw new Error("质控结果中未找到平均结果列");
 
   // 模板行（已有第一行数据，保持不动）
@@ -134,13 +146,15 @@ function writeParallelSampleData(
 
     // 逐列复制样式（边框等）
     copyRowStyle(sheet, templateRow, destRow, colCount);
+    // 复制合并单元格
+    copyRowSpans(sheet, templateRow, destRow);
 
     // API: setValue 写入样品编号
     sheet.setValue(destRow, colSampleId, data.sampleId);
-    // API: setValue 写入第一个样品浓度
-    sheet.setValue(destRow, colC1, data.c1);
-    // API: setValue 写入第二个样品浓度
-    sheet.setValue(destRow, colC2, data.c2);
+    // API: setValue 写入第一个样品浓度（原样）
+    sheet.setValue(destRow, colConc1, data.c1);
+    // API: setValue 写入第二个样品浓度（P1样）
+    sheet.setValue(destRow, colConc2, data.c2);
     // API: setValue 写入平均结果
     sheet.setValue(destRow, colAvg, data.avg);
   } finally {

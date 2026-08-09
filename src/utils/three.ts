@@ -4,6 +4,7 @@ import {
   findAnchorRow,
   findColumns,
   copyRowStyle,
+  copyRowSpans,
   copyRowFormulas,
   copyRowStaticValues,
 } from "./index";
@@ -126,6 +127,8 @@ function writeSpikedSampleData(
 
     // 逐列复制样式（边框等）
     copyRowStyle(sheet, templateRow, destRow, colCount);
+    // 复制合并单元格
+    copyRowSpans(sheet, templateRow, destRow);
 
     // API: setValue 写入样品编号
     sheet.setValue(destRow, colSampleId, data.sampleId);
